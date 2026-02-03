@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OPEN WHEN ALONE 💝</title>
+
+  <!-- Link preview when shared -->
+  <meta property="og:title" content="OPEN WHEN ALONE 💝">
+  <meta property="og:description" content="A little hug and note just for you...">
+  <meta property="og:type" content="website">
+
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #ffebee, #f8bbd0);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hearts-bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .float-heart {
+      position: absolute;
+      font-size: 2.5rem;
+      opacity: 0;
+      animation: floatUp 12s linear infinite;
+      color: #ff6b81;
+    }
+
+    .float-heart:nth-child(odd) { color: #ff9a9e; }
+    .float-heart:nth-child(1) { left: 15%; animation-duration: 15s; animation-delay: 0s; }
+    .float-heart:nth-child(2) { left: 30%; animation-duration: 18s; animation-delay: 3s; font-size: 3rem; }
+    .float-heart:nth-child(3) { left: 50%; animation-duration: 14s; animation-delay: 6s; }
+    .float-heart:nth-child(4) { left: 70%; animation-duration: 16s; animation-delay: 9s; font-size: 2rem; }
+    .float-heart:nth-child(5) { left: 85%; animation-duration: 13s; animation-delay: 12s; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh); opacity: 0; }
+      20% { opacity: 0.9; }
+      100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 500px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      z-index: 1;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #e91e63;
+      margin-bottom: 20px;
+    }
+
+    .note {
+      font-size: 1.3rem;
+      line-height: 1.6;
+      color: #444;
+      margin: 20px 0;
+    }
+
+    .photo {
+      width: 100%;
+      max-height: 400px;        /* Keeps it from being too big */
+      object-fit: contain;      /* Shows full image without cropping */
+      border-radius: 16px;
+      margin: 20px 0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .question {
+      font-size: 1.6rem;
+      color: #e91e63;
+      margin: 30px 0 20px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    button {
+      padding: 14px 40px;
+      font-size: 1.3rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #yesBtn {
+      background: #4caf50;
+      color: white;
+    }
+
+    #yesBtn:hover { transform: scale(1.08); }
+
+    #noBtn {
+      background: #f44336;
+      color: white;
+    }
+
+    #noBtn:hover { transform: scale(1.05); }
+
+    #response {
+      font-size: 1.8rem;
+      color: #e91e63;
+      margin-top: 30px;
+      display: none;
+    }
+
+    .beating-heart {
+      font-size: 4rem;
+      display: inline-block;
+      animation: beat 1.4s infinite;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    audio {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating cute hearts -->
+  <div class="hearts-bg">
+    <div class="float-heart">💗</div>
+    <div class="float-heart">😊</div>
+    <div class="float-heart">💕</div>
+    <div class="float-heart">🌸</div>
+    <div class="float-heart">🥰</div>
+  </div>
+
+  <!-- Soothing piano music -->
+  <audio id="bgMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <div class="card">
+    <h1>OPEN WHEN ALONE 💝</h1>
+
+    <!-- New image added here (not too big) -->
+    <img src="https://i.ibb.co/LXb98qGS/IMG-4974.jpg" alt="A sweet moment" class="photo">
+
+    <div class="note">
+      Hey Darederby, my sweet friend...<br><br>
+      I've noticed you've been feeling a little down lately, and it makes my heart hurt because you deserve every bit of happiness in the world. Whatever is weighing on you — big or small — you don't have to carry it alone. You're so strong, so kind, and so loved (by me, and so many others). Take your time to feel what you need to feel, but know that brighter days are coming, and I'll be right here cheering you on, sending hugs, and reminding you how amazing you are. Get better soon, okay? You mean a lot to me. 💕<br><br>
+      Lots of love,<br>Your friend who cares
+    </div>
+
+    <div class="question">
+      What’s wrong with you? Want to talk about it? 🥺
+    </div>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes, let's talk 💬</button>
+      <button id="noBtn">No, I'm okay</button>
+    </div>
+
+    <div id="response"></div>
+  </div>
+
+  <!-- Confetti library for heart burst -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <script>
+    const music = document.getElementById('bgMusic');
+    music.volume = 0.4; // soft volume
+
+    // Try to play softly on load or interaction
+    document.body.addEventListener('click', () => {
+      if (music.paused) {
+        music.play().catch(() => {});
+      }
+    }, { once: true });
+
+    let noCount = 0;
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const response = document.getElementById('response');
+    const question = document.querySelector('.question');
+
+    noBtn.addEventListener('click', () => {
+      noCount++;
+      if (noCount === 1) {
+        response.textContent = "Let’s try that again 🥺";
+        response.style.display = 'block';
+      } else if (noCount === 2) {
+        response.textContent = "You are testing my patience 😤";
+        response.style.display = 'block';
+        noBtn.disabled = true;
+        noBtn.style.opacity = '0.5';
+      }
+    });
+
+    yesBtn.addEventListener('click', () => {
+      question.style.display = 'none';
+      document.querySelector('.buttons').style.display = 'none';
+      response.innerHTML = "I'm so glad you want to talk 💕<br>Whenever you're ready, I'm here.<br><span class='beating-heart'>❤️</span>";
+      response.style.display = 'block';
+
+      // Heart confetti
+      const end = Date.now() + 3000;
+      (function frame() {
+        confetti({
+          particleCount: 6,
+          angle: 60,
+          spread: 70,
+          origin: { x: 0 },
+          shapes: ['heart'],
+          colors: ['#ff6b81', '#ff9a9e', '#ffb6c1']
+        });
+        confetti({
+          particleCount: 6,
+          angle: 120,
+          spread: 70,
+          origin: { x: 1 },
+          shapes: ['heart'],
+          colors: ['#ff6b81', '#ff9a9e', '#ffb6c1']
+        });
+
+        if (Date.now() < end) requestAnimationFrame(frame);
+      })();
+    });
+  </script>
+
+</body>
+</html>
